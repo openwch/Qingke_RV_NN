@@ -29,6 +29,7 @@ limitations under the License.
 
 namespace tflite {
 
+
 namespace {
 constexpr int kInputTensor1 = 0;
 constexpr int kInputTensor2 = 1;

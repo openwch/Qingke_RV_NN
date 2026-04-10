@@ -176,6 +176,7 @@ TfLiteStatus Prepare(TfLiteContext* context, TfLiteNode* node) {
     micro_context->DeallocateTempTfLiteTensor(bias);
   }
 
+
   return kTfLiteOk;
 }
 
@@ -496,5 +497,6 @@ TFLMRegistration Register_CONV_2D_INT8() {
 TFLMRegistration Register_CONV_2D_INT16() {
   return tflite::micro::RegisterOp(Init, Prepare, EvalInt16x8);
 }
+
 
 }  // namespace tflite

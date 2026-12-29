@@ -69,13 +69,13 @@
 #define vmv_v_x_i32m8 __riscv_vmv_v_x_i32m8
 #define vsra_vx_i32m8 __riscv_vsra_vx_i32m8
 #define vmslt_vx_i32m8_b4 __riscv_vmslt_vx_i32m8_b4
-#define vadd_vx_i32m8_m __riscv_vadd_vx_i32m8_tum
+#define vadd_vx_i32m8_m __riscv_vadd_vx_i32m8_tumu
 #define vmsgt_vv_i32m8_b4 __riscv_vmsgt_vv_i32m8_b4
 #define vand_vx_i32m4 __riscv_vand_vx_i32m4
 #define vmv_v_x_i32m4 __riscv_vmv_v_x_i32m4
 #define vsra_vx_i32m4 __riscv_vsra_vx_i32m4
 #define vmslt_vx_i32m4_b8 __riscv_vmslt_vx_i32m4_b8
-#define vadd_vx_i32m4_m __riscv_vadd_vx_i32m4_tum
+#define vadd_vx_i32m4_m __riscv_vadd_vx_i32m4_tumu
 #define vadd_vx_i32m4 __riscv_vadd_vx_i32m4
 #define vmsgt_vv_i32m4_b8 __riscv_vmsgt_vv_i32m4_b8
 #define vreinterpret_v_i32m2_u32m2 __riscv_vreinterpret_v_i32m2_u32m2
@@ -86,7 +86,7 @@
 #define vmv_v_x_i32m2 __riscv_vmv_v_x_i32m2
 #define vsra_vx_i32m2 __riscv_vsra_vx_i32m2
 #define vmslt_vx_i32m2_b16 __riscv_vmslt_vx_i32m2_b16
-#define vadd_vx_i32m2_m __riscv_vadd_vx_i32m2_tum
+#define vadd_vx_i32m2_m __riscv_vadd_vx_i32m2_tumu
 #define vand_vv_i32m2 __riscv_vand_vv_i32m2
 #define vmsgt_vv_i32m2_b16 __riscv_vmsgt_vv_i32m2_b16
 #define vsetvl_e8m8 __riscv_vsetvl_e8m8
@@ -140,7 +140,7 @@
 #define vmv_x_s_i32m1_i32 __riscv_vmv_x_s_i32m1_i32
 // #define vredsum_vs_i32m2_i32m1(a, b, c, d) __riscv_vredsum_vs_i32m2_i32m1(b, c, d)
 #define vse8_v_i8mf2 __riscv_vse8_v_i8mf2
-#define vsub_vx_i32m8_m __riscv_vsub_vx_i32m8_tum
+#define vsub_vx_i32m8_m __riscv_vsub_vx_i32m8_tumu
 #define vse16_v_i16m4 __riscv_vse16_v_i16m4
 #define vse8_v_i8m2 __riscv_vse8_v_i8m2
 #define vslide1up_vx_i32m4 __riscv_vslide1up_vx_i32m4
@@ -2104,14 +2104,14 @@ riscv_nn_requantize_vint32m1(vint32m1_t val, vint32m1_t multiplier, vint32m1_t s
 
     // if (result < 0) threshold++;
     vbool32_t mask = __riscv_vmslt_vx_i32m1_b32(result, 0, vl);
-    threshold = __riscv_vadd_vx_i32m1_tum(mask, threshold, threshold, 1, vl);
+    threshold = __riscv_vadd_vx_i32m1_tumu(mask, threshold, threshold, 1, vl);
 
     // int32_t remainder = remainder_mask & dividend;
     vint32m1_t remainder = __riscv_vand_vv_i32m1(remainder_mask, dividend, vl);
 
     // if (remainder > threshold) result++;
     mask = __riscv_vmsgt_vv_i32m1_b32(remainder, threshold, vl);
-    result = __riscv_vadd_vx_i32m1_tum(mask, result, result, 1, vl);
+    result = __riscv_vadd_vx_i32m1_tumu(mask, result, result, 1, vl);
 
     return result;
 }
